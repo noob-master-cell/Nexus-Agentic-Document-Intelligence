@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+@theme {
+  /* ── Clean white minimalist palette ── */
+  --color-surface: #FFFFFF;
+  --color-surface-1: #FAFAFA;
+  --color-surface-2: #F4F4F5;
+  --color-surface-3: #E4E4E7;
+  --color-glass: rgba(255, 255, 255, 0.85);
+  --color-glass-hover: rgba(244, 244, 245, 0.9);
+
+  --color-accent: #18181B;
+  --color-accent-light: #3F3F46;
+  --color-accent-dark: #09090B;
+  --color-accent-glow: rgba(24, 24, 27, 0.06);
+
+  --color-txt: #18181B;
+  --color-txt-2: #52525B;
+  --color-txt-3: #A1A1AA;
+
+  --color-ok: #16A34A;
+  --color-warn: #D97706;
+  --color-err: #DC2626;
+
+  --color-border: #E4E4E7;
+  --color-border-hover: #D4D4D8;
+
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+/* ── Base ── */
+html { font-size: 14px; }
+
+body {
+  background: var(--color-surface);
+  color: var(--color-txt);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  margin: 0;
+  overflow-x: hidden;
+}
+
+#root { position: relative; z-index: 1; }
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover { background: rgba(0, 0, 0, 0.18); }
+
+/* ── Cursor blink ── */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.typing-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  background: var(--color-accent);
+  margin-left: 2px;
+  animation: blink .8s infinite;
+  vertical-align: text-bottom;
+}
+
+/* ── Tooltip (React portal) ── */
+@keyframes tipFadeIn {
+  from { opacity: 0; transform: translateY(-3px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .sidebar-desktop { display: none !important; }
+}

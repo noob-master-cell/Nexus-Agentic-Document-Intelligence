@@ -1,0 +1,21 @@
+Status: 200
+Headers: {'date': 'Sun, 26 Apr 2026 18:47:15 GMT', 'server': 'uvicorn', 'cache-control': 'no-cache', 'connection': 'keep-alive', 'x-accel-buffering': 'no', 'content-type': 'text/event-stream; charset=utf-8', 'transfer-encoding': 'chunked'}
+
+event: progress
+data: {"phase": "saving", "message": "Saving file..."}
+
+event: progress
+data: {"phase": "loading", "message": "Extracting text..."}
+
+event: progress
+data: {"phase": "chunking", "message": "Chunking document (strategy: fixed)..."}
+
+event: progress
+data: {"phase": "embedding", "current": 1, "total": 1, "message": "Embedding chunks: 1 / 1"}
+
+event: progress
+data: {"phase": "storing", "message": "Saving vectors to database..."}
+
+event: done
+data: {"success": true, "document": {"id": "b0cdd16c-7fb1-4184-aab8-c218ff7c6bff", "filename": "63954f95_test.txt", "file_type": "txt", "char_count": 182, "chunk_count": 1, "strategy": "fixed", "chunk_size": 500}}
+

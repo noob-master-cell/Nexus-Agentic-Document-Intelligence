@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  nexus:
+    build: .
+    container_name: nexus_ai
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./uploads:/app/uploads
+      - ./chroma_db:/app/chroma_db
+      - ./app.db:/app/app.db
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      - OLLAMA_HOST=http://host.docker.internal:11434
+    restart: unless-stopped
